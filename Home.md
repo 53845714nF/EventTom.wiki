@@ -27,3 +27,9 @@ Welcome to the EventTom wiki!
 - POJOs (Plain Old Java Objects), welche durch REST vom Backend gesendet werden
 
 ## Backend
+
+## Fragen für nächstes mal
+- MVVM im Frontend durch Komponenten?
+- Architektur vom Backend? Reicht nur "Controller" und "Repositories"
+- Allgemein: MV* für Frontend und Backend getrennt oder bilden Frontend und Backend zusammen MV*?
+- Welche Arten von Tests schreiben? (Unit- und Integrationtests von Cloud Computing vorgegeben)

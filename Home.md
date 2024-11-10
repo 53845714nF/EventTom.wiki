@@ -31,6 +31,7 @@ Welcome to the EventTom wiki!
 ## Fragen für nächstes mal
 - Softwarearchitektur- und CC-Projekt kombinierbar?
 - MVVM im Frontend durch Komponenten?
+- Soll UI Response sein für andere Geräte?
 - Architektur vom Backend? Reicht nur "Controller" und "Repositories"
 - Allgemein: MV* für Frontend und Backend getrennt oder bilden Frontend und Backend zusammen MV*?
 - Welche Arten von Tests schreiben? (Unit- und Integrationtests von Cloud Computing vorgegeben)

@@ -29,6 +29,7 @@ Welcome to the EventTom wiki!
 ## Backend
 
 ## Fragen für nächstes mal
+- Softwarearchitektur- und CC-Projekt kombinierbar?
 - MVVM im Frontend durch Komponenten?
 - Architektur vom Backend? Reicht nur "Controller" und "Repositories"
 - Allgemein: MV* für Frontend und Backend getrennt oder bilden Frontend und Backend zusammen MV*?

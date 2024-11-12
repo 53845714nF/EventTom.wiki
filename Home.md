@@ -29,7 +29,31 @@ Welcome to the EventTom wiki!
 ## Backend
 
 ```Mermaid
+graph LR
+    subgraph DS[Data Store]
+        DS1[PostgreSQL]
+    end
 
+    subgraph DAL[Data Access Layer]
+        DAL1[Repository Pattern]
+        DAL12[Data Mappers]
+        DAL13[ORM]
+    end
+    
+    subgraph BL[Business Layer]
+        BL1[Business Rules]
+        BL2[Validation]
+        BL3[API Gateway]
+        BL4[Authentication & Authorization]
+        BL5[Session Management]
+    end
+
+    subgraph PL[Presentation Layer]
+        PL1[View]
+        PL2[Model]
+        PL3[ViewModel]
+    end
+```
 
 ## Fragen für nächstes mal
 - Softwarearchitektur- und CC-Projekt kombinierbar?

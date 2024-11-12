@@ -30,7 +30,7 @@ Welcome to the EventTom wiki!
 
 Noch unvollständig, wird über Zeit ergänzt, wenn die Architektur festgelegt wird.
 
-```Mermaid
+```mermaid
 graph LR
     subgraph DS[Data Store]
         DS1[PostgreSQL]

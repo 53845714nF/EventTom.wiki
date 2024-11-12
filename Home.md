@@ -28,6 +28,8 @@ Welcome to the EventTom wiki!
 
 ## Backend
 
+Noch unvollständig, wird über Zeit ergänzt, wenn die Architektur festgelegt wird.
+
 ```Mermaid
 graph LR
     subgraph DS[Data Store]

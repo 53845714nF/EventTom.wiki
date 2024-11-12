@@ -28,6 +28,9 @@ Welcome to the EventTom wiki!
 
 ## Backend
 
+```Mermaid
+
+
 ## Fragen für nächstes mal
 - Softwarearchitektur- und CC-Projekt kombinierbar?
 - MVVM im Frontend durch Komponenten?

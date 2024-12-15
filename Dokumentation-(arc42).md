@@ -136,27 +136,16 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
 - **Entscheidung**: Es wurde entschieden, Vue.js als Frontend-Technologie zu verwenden.
 - **Status**: Akzeptiert
 - **Konsequenzen**:
-  - **Positiv**: Vue.js bietet eine klare Trennung zwischen View, ViewModel und Model, was die Testbarkeit und Wartbarkeit fördert.
-  - **Negativ**: Für sehr komplexe Anwendungen könnte Vue.js mit vielen Abhängigkeiten und Komponenten an seine Grenzen stoßen.
-  - **Neutral**: Die Integration mit REST und WebSockets ist problemlos, und Vue.js unterstützt moderne Frontend-Features wie Komponenten und Data Binding.
+  - **Positiv**: Vue.js bietet eine klare Trennung zwischen View, ViewModel und Model, was die Testbarkeit und Wartbarkeit fördert. Das Data Binding zwischen Model und View durch das ViewModel ermöglicht eine einfache Aktualisierung der Models bzw. der View ohne selbst EventListener implementieren zu müssen. Zusätzlich können Komponenten definiert werden, welche das **Single Responsibility Principle** umsetzen können.
+  - **Negativ**: Für sehr komplexe Anwendungen könnte Vue.js mit vielen Abhängigkeiten und Komponenten an seine Grenzen stoßen. Zudem wird die Logik in Komponenten nicht zwangsläufig von der Darstellung getrennt, was allerdings durch die Verwendung von Services umgangen werden kann. 
 
-### 6.3.2 Entscheidung: Verwendung von MVVM (Model-View-ViewModel)
-- **Kontext**: MVVM ist ein geeignetes Architekturpattern für die Trennung von Logik und Darstellung im Frontend.
-- **Entscheidung**: MVVM wird im Frontend genutzt, um eine klare Trennung zwischen der Präsentationslogik (View), der Geschäftslogik (ViewModel) und den Daten (Model) zu ermöglichen.
-- **Status**: Akzeptiert
-- **Konsequenzen**:
-  - **Positiv**: Verbessert die Wartbarkeit und Testbarkeit des Systems, da die Geschäftslogik vom View getrennt ist.
-  - **Negativ**: Könnte für kleinere Projekte oder Prototypen zu viel Overhead verursachen.
-  - **Neutral**: Der Code bleibt modular und leichter erweiterbar.
-
-### 6.3.3 Entscheidung: Verwendung von LocalStorage für State Management im Frontend
-- **Kontext**: Für den Prototypen war es notwendig, den aktuellen Benutzerstatus (z. B. Rolle, Authentifizierungs-Token) einfach und schnell zu speichern.
+### 6.3.2 Entscheidung: Verwendung von Pinia im Kombination mit LocalStorage für State Management im Frontend
+- **Kontext**: Für den Prototypen war es notwendig, den aktuellen Benutzerstatus (z. B. Rolle, Authentifizierungs-Token) einfach und schnell zu speichern und über die ganze Anwendung hinweg verfügbar zu machen.
 - **Entscheidung**: Der Zustand der Anwendung wird im LocalStorage gespeichert und mit Pinia verwaltet.
 - **Status**: Akzeptiert (für den Prototyp)
 - **Konsequenzen**:
-  - **Positiv**: Einfache Implementierung und schnelle Entwicklung des Prototyps.
+  - **Positiv**: Einfache Implementierung und schnelle Entwicklung des Prototyps. Der Zustand kann im Browser gespeichert werden und Pinia sorgt für Data Binding zwischen Zustand und View.
   - **Negativ**: LocalStorage ist **nicht sicher** für die Speicherung sensibler Daten, da es im Browser zugänglich ist und keine Verschlüsselung bietet.
-  - **Neutral**: Für den Prototypen ausreichend, aber in einer Produktionsumgebung sollte ein serverseitiges Management bevorzugt werden.
 
 ## 6.4 Backend-Architektur
 
@@ -165,7 +154,7 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
 - **Entscheidung**: Es wurde entschieden, FastAPI für das Backend zu verwenden.
 - **Status**: Akzeptiert
 - **Konsequenzen**:
-  - **Positiv**: FastAPI bietet eine hohe Performance und ist einfach zu verwenden. Die automatische Dokumentation (OpenAPI) spart Zeit und Aufwand.
+  - **Positiv**: FastAPI bietet eine hohe Performance und ist einfach zu verwenden. Die automatische Dokumentation (OpenAPI) spart Zeit und Aufwand. Zusätzlich können WebSockets einfach verwendet werden.
   - **Negativ**: FastAPI ist noch relativ neu, was bedeutet, dass es in einigen Bereichen möglicherweise weniger ausgereift ist als ältere Frameworks.
   - **Neutral**: FastAPI ist in der Python-Community gut etabliert und hat eine starke Dokumentation und ein aktives Support-Netzwerk.
 
@@ -176,7 +165,6 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
 - **Konsequenzen**:
   - **Positiv**: Ermöglicht eine saubere Trennung zwischen Datenmodell und Datenbankabfragen, fördert die Wartbarkeit und erleichtert das Testen.
   - **Negativ**: Ein zusätzliches Abstraktionslayer kann bei komplexen Datenabfragen zu Performance-Einbußen führen.
-  - **Neutral**: SQLAlchemy ist gut dokumentiert und weit verbreitet, was die Entwicklung und Wartung vereinfacht.
 
 ## 6.5 Gesamtabstimmung und Optimierungspotenziale
 

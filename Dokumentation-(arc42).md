@@ -68,6 +68,54 @@ Durch diese strukturierte Aufteilung bleibt die Architektur übersichtlich und f
 
 # 5 Querschnittliche Konzepte
 
+# 8. Querschnittliche Konzepte
+
+Da Frontend und Backend getrennt entwickelt wurden, gibt es jeweils spezifische Konzepte, die in den Bereichen berücksichtigt wurden. Es gibt jedoch auch grundlegende Prinzipien, die das gesamte System betreffen. Nachfolgend werden grundlegende Konzepte erläutert, gefolgt von Konzepten des Frontends und des Backends.
+
+## 8.1 Generelle Konzepte
+
+- **DRY (Don’t Repeat Yourself)**: Code-Duplizierungen werden vermieden, um die Wartbarkeit zu erhöhen und Fehlerquellen zu minimieren.
+- **KISS (Keep It Simple, Stupid)**: Das System wird so einfach wie möglich gehalten, um unnötige Komplexität zu vermeiden und die Verständlichkeit zu fördern.
+- **Dokumentation**: Jede wichtige Funktion und jedes Modul wird durch **README-Dateien** dokumentiert, um die Wartbarkeit des Systems zu verbessern. Diese Dokumentationen sollen sicherstellen, dass zukünftige Entwickler schnell in das System einsteigen können.
+- **Kommentierung des Codes**: Funktionen und wichtige Logik werden ausführlich kommentiert, um sicherzustellen, dass neue Entwickler schnell die Struktur und Funktionsweise des Codes verstehen können und der Code insgesamt leichter lesbar bleibt.
+
+---
+
+## 8.2 Frontend
+
+Das Frontend von EventTom wurde mit Vue.js entwickelt, wobei verschiedene Konzepte berücksichtigt wurden, um den Code modular, wartbar und testbar zu halten.
+
+### 8.2.1 Dateibenennung
+- Dateien für **Unterseiten** enden immer auf **...View** (z. B. `EventPageView.vue`), um klar zu kennzeichnen, dass es sich um eine vollständige Seite handelt.
+- **Komponenten** erhalten einen Suffix, der beschreibt, was sie tun, z. B. **...Form**, **...Card** (z. B. `TicketForm.vue` oder `EventCard.vue`).
+- Unterseiten und Komponenten sind in getrennten Ordnern organisiert. Die Dateinamen beginnen mit Abkürzungen, die die Rolle des Benutzers kennzeichnen, für die die Seite oder Komponente sichtbar ist, z. B. **A** für Admin, **C** für Customer, **EM** für EventManager und **EC** für EventCreator (z. B. `AUserList` für das Dashboard eines Kunden).
+- Komponenten für eine Seite befinden sich immer in einem Ordner, der nach der Seite benannt ist, was die Struktur übersichtlich hält.
+
+### 8.2.2 Testbarkeit und Modularität
+- Komponenten sind so konzipiert, dass sie jeweils nur eine Funktion erfüllen (Single Responsibility Principle). Jede Komponente ist dafür verantwortlich, eine einzelne Ansicht oder Funktion zu verwalten, ohne unnötige Logik zu enthalten.
+- **Standardkomponenten** wie Buttons, Input-Felder oder Header und Footer wurden im Voraus definiert, um die Wiederverwendbarkeit zu fördern.
+- **Logik** wird aus den Komponenten in **Services** ausgelagert. Dadurch wird der Code modularer, besser testbar und einfacher wartbar. Die Komponenten sind verantwortlich dafür, Objekte zu aktualisieren und darzustellen, wissen aber nicht, wie die Daten in den Services verarbeitet werden.
+- **Tests** befinden sich in einem eigenen Ordner, der die Struktur des Projekts widerspiegelt. Für Tests wird das Framework **Vitest** verwendet.
+
+### 8.2.3 Dateistruktur
+- Jede Datei einer Komponente enthält immer zuerst den `<script setup>`, dann den `<template>` und schließlich den `<style scoped>`-Tag. Diese Struktur sorgt für eine einheitliche Organisation und Lesbarkeit.
+- **Services** werden als statische **Klassen** definiert, da sie unabhängig vom Zustand der Anwendung oder einzelner Komponenten fungieren.
+
+### 8.2.4 State Management
+- Der **Zustand** der Anwendung bezieht sich hauptsächlich darauf, welche Rolle der aktuell eingeloggt Benutzer hat und welches **Authentication Token** er besitzt. Diese Informationen werden im **LocalStorage** gespeichert und mit **Pinia**, einer State-Management-Bibliothek für Vue.js, verwaltet.
+  - **Warum ist das nicht optimal?**
+    - Die Speicherung im **LocalStorage** ist **nicht sicher**, da die Daten im Browser des Benutzers gespeichert werden und somit für Angreifer zugänglich sind, wenn der Benutzer das Gerät nicht ausreichend sichert.
+    - Es gibt keine **Verschlüsselung** der gespeicherten Daten, was bedeutet, dass das Token leicht abgefangen und missbraucht werden könnte, falls ein Angreifer Zugriff auf den LocalStorage erhält.
+    - Für den Prototypen reicht diese Lösung aus, aber in einer produktiven Umgebung sollte eine sicherere Methode wie **HttpOnly Cookies** oder **Token-Authentifizierung** in Verbindung mit sicheren Server-Session-Management-Methoden verwendet werden.
+
+### 8.2.5 Benutzerfreundlichkeit und Usability
+- Jede Seite folgt einem ähnlichen **Layout**, um eine konsistente und einfache Benutzererfahrung zu gewährleisten.
+- Den verschiedenen Benutzerrollen (Admin, Customer, EventCreator, EventManager) wird jeweils eine **eindeutige Farbgestaltung** zugewiesen. Diese visuelle Unterscheidung hilft den Benutzern, ihre aktuelle Rolle schnell zu erkennen und sich in der Anwendung besser zurechtzufinden.
+
+## 8.3 Backend
+
+TODO
+
 # 6 Entwurfsentscheidungen
 
 # 7 Qualitätsanforderungen

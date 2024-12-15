@@ -184,8 +184,6 @@ Die Anforderungen werden im Quality Attribute Utility Tree dargestellt, welcher 
 
 Nachfolgend werden die Qualitätsattribute aufgelistet, welche in der Projektbeschreibung vorgegeben wurden.
 
-## 10.2 Quality Scenarios
-
 | **Qualitätsattribut**   | **Szenario**                                                                                              | **Stimulus**                                | **Antwort**                                      | **Antwortmetrik**                                                                                                                                                                 |
 |-------------------------|----------------------------------------------------------------------------------------------------------|---------------------------------------------|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Änderbarkeit**         | Der Entwickler ändert das GUI.                                                                            | Design- und Implementierungsphase          | Das GUI wird geändert und erfolgreich getestet. | Das geänderte GUI ist innerhalb von maximal 2 Stunden integriert und getestet, ohne dass andere Komponenten des Systems betroffen sind.                                          |

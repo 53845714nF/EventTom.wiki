@@ -184,7 +184,7 @@ Die Anforderungen werden im Quality Attribute Utility Tree dargestellt, welcher 
 
 Nachfolgend werden die Qualitätsattribute aufgelistet, welche in der Projektbeschreibung vorgegeben wurden.
 
-## 10.2 Quality Scenarios
+## 10.2 Qualitätsszenarien
 
 | **Qualitätsattribut** | **Stimulus** | **Kontext** | **Antwort** | **Antwortmetrik** |
 |-----------------------|--------------|--------------|-------------|------------------|

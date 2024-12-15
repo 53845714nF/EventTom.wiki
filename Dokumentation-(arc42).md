@@ -178,7 +178,7 @@ Dieses Kapitel beschäftigt sich mit Qualitätsanforderungen, welche im ATAM era
 
 Die Anforderungen werden im Quality Attribute Utility Tree dargestellt, welcher im ATAM erarbeitet wurde:
 
-[[/images/quality_attribute_utility_tree.png|Quality Attribute Utility Tree]]
+[[/images/quality_attribute_utility_tree2.png|Quality Attribute Utility Tree]]
 
 ## 7.2 Qualitätsattribute
 

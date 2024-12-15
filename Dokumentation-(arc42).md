@@ -1,1 +1,1 @@
-Neue Page für die Dokumentation für EvenTom nach dem [arc42 Template](https://www.arc42.de/overview/)
+Dokumentation für EvenTom nach dem [arc42 Template](https://www.arc42.de/overview/)

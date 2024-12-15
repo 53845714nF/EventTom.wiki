@@ -180,6 +180,9 @@ Die Anforderungen werden im Quality Attribute Utility Tree dargestellt, welcher 
 
 [[/images/quality_attribute_utility_tree.png|Quality Attribute Utility Tree]]
 
+## 7.2 Qualitätsattribute
+
+Nachfolgend werden die Qualitätsattribute aufgelistet, welche in der Projektbeschreibung vorgegeben wurden.
 
 
 # 8 Risiken und technische Schulden 

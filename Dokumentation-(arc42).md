@@ -25,10 +25,6 @@ Die Architektur von EventTom zielt darauf ab, ein robustes, erweiterbares und mo
 
 # 2 Lösungsstrategie
 
-# 4. Lösungsstrategien
-
-# 4. Lösungsstrategien
-
 Die Architektur von EventTom wurde so gestaltet, dass sie flexibel, modular und wartbar ist. Um diese Anforderungen zu erfüllen, basiert das System auf einer klaren Trennung zwischen Frontend und Backend sowie auf bewährten Technologien und Architekturmustern.
 
 ## Trennung von Frontend und Backend
@@ -57,13 +53,12 @@ Das Backend ist in **Services** und **Modelle** gegliedert. Mithilfe des **ORM S
 Die Daten werden in einer **PostgreSQL-Datenbank** gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. PostgreSQL ermöglicht effiziente Datenverarbeitung, einschließlich komplexer Abfragen und Transaktionen.
 
 ## Gesamtarchitektur: Model-View-Controller (MVC)
-Die gesamte Architektur folgt einem erweiterten **Model-View-Controller (MVC)**-Muster:
+Die gesamte Architektur folgt im abstrakteren Sinn einem erweiterten **Model-View-Controller (MVC)**-Muster:
 - **Model**: Backend-Modelle und die Datenbank.
 - **View**: Das Frontend übernimmt die Darstellung der Daten.
 - **Controller**: Das Backend steuert die Geschäftslogik und verarbeitet die Daten.
 
 Durch diese strukturierte Aufteilung bleibt die Architektur übersichtlich und flexibel. Änderungen in einem Bereich haben nur minimale Auswirkungen auf andere Bereiche, was eine einfache Wartung und Erweiterung ermöglicht.
-
 
 # 3 Bausteinsicht
 

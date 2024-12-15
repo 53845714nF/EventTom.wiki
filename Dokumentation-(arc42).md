@@ -100,6 +100,10 @@ TODO
 
 In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das EventTom-System dokumentiert. Diese Entscheidungen betreffen die Kommunikationsschnittstellen, die Wahl der Technologien und Architekturmuster sowie die Strukturierung des Systems. Jede Entscheidung wird mit ihrer Motivation und den daraus resultierenden Konsequenzen erläutert.
 
+Eine Übersicht über die Architektur kann folgender Abbildung entnommen werden:
+
+<Abbildung einfügen>
+
 ## 6.1 Kommunikationsschnittstellen
 
 ### 6.1.1 Entscheidung: Verwendung von REST API
@@ -167,5 +171,13 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
   - **Negativ**: Ein zusätzliches Abstraktionslayer kann bei komplexen Datenabfragen zu Performance-Einbußen führen.
 
 # 7 Qualitätsanforderungen
+
+Dieses Kapitel beschäftigt sich mit Qualitätsanforderungen, welche im ATAM erarbeitet wurden sowie konkreten Szenarien, welche durch die Aufgabenbeschreibung vorgegeben wurden.
+
+## 7.1 Anforderungen
+
+Die Anforderungen werden im Quality Attribute Utility Tree dargestellt, welcher im ATAM erarbeitet wurde.
+
+
 
 # 8 Risiken und technische Schulden 

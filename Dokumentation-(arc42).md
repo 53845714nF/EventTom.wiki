@@ -96,7 +96,98 @@ Das Frontend von EventTom wurde mit Vue.js entwickelt, wobei verschiedene Konzep
 
 TODO
 
-# 6 Entwurfsentscheidungen
+# 6. Architekturentscheidungen
+
+In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das EventTom-System dokumentiert. Diese Entscheidungen betreffen die Kommunikationsschnittstellen, die Wahl der Technologien und Architekturmuster sowie die Strukturierung des Systems. Jede Entscheidung wird mit ihrer Motivation, den Konsequenzen und möglichen Optimierungspotenzialen erläutert.
+
+## 6.1 Kommunikationsschnittstellen
+
+### 6.1.1 Entscheidung: Verwendung von REST API
+- **Kontext**: REST ist eine weit verbreitete Technologie für die Kommunikation zwischen Frontend und Backend. Es bietet eine klare Trennung und Flexibilität.
+- **Entscheidung**: Es wurde beschlossen, REST als Kommunikationsschnittstelle zwischen Frontend und Backend zu nutzen.
+- **Status**: Akzeptiert
+- **Konsequenzen**:
+  - **Positiv**: Lose Kopplung zwischen Frontend und Backend, was die Wartbarkeit erhöht und den Austausch von Komponenten vereinfacht.
+  - **Negativ**: Für Echtzeitdaten ist REST nicht ideal, da es keine dauerhafte Verbindung aufrechterhält und keine Echtzeitaktualisierungen ermöglicht.
+  - **Neutral**: Eine klare Trennung zwischen den Systemteilen erleichtert die Skalierung und Wartung.
+  
+### 6.1.2 Entscheidung: Verwendung von WebSockets für Echtzeitkommunikation
+- **Kontext**: Das System benötigt Echtzeit-Updates, z. B. für Benachrichtigungen oder Chats, was REST allein nicht ausreichend abdeckt.
+- **Entscheidung**: Die Entscheidung fiel auf die Verwendung von WebSockets für die Echtzeitkommunikation.
+- **Status**: Akzeptiert
+- **Konsequenzen**:
+  - **Positiv**: WebSockets ermöglichen eine ständige Verbindung und schnelle Datenaktualisierungen, wodurch Echtzeit-Interaktionen ermöglicht werden.
+  - **Negativ**: Erhöhte Komplexität und zusätzlicher Overhead, da WebSocket-Verbindungen ständig offen bleiben müssen.
+  - **Neutral**: Ergänzt die REST API und sorgt für eine bessere Benutzererfahrung bei Echtzeitanforderungen.
+
+## 6.2 Client-Server-Kommunikation
+
+### 6.2.1 Entscheidung: Trennung von Frontend und Backend
+- **Kontext**: Die Trennung von Frontend und Backend sorgt für Flexibilität, Skalierbarkeit und bessere Wartbarkeit des Systems.
+- **Entscheidung**: Das Frontend wird vollständig vom Backend getrennt entwickelt und gehostet.
+- **Status**: Akzeptiert
+- **Konsequenzen**:
+  - **Positiv**: Unabhängige Teams können an Frontend und Backend arbeiten, was die Entwicklung beschleunigt und die Wartung erleichtert.
+  - **Negativ**: Mögliche Latenzen oder Synchronisierungsprobleme zwischen den beiden Systemteilen.
+  - **Neutral**: Ermöglicht die Verwendung unterschiedlicher Technologien (z. B. Vue.js für das Frontend, FastAPI für das Backend).
+
+## 6.3 Frontend-Architektur
+
+### 6.3.1 Entscheidung: Verwendung von Vue.js für das Frontend
+- **Kontext**: Vue.js bietet eine flexible und leichtgewichtige Lösung für die Entwicklung des Frontends und ist besonders gut geeignet für das MVVM-Pattern.
+- **Entscheidung**: Es wurde entschieden, Vue.js als Frontend-Technologie zu verwenden.
+- **Status**: Akzeptiert
+- **Konsequenzen**:
+  - **Positiv**: Vue.js bietet eine klare Trennung zwischen View, ViewModel und Model, was die Testbarkeit und Wartbarkeit fördert.
+  - **Negativ**: Für sehr komplexe Anwendungen könnte Vue.js mit vielen Abhängigkeiten und Komponenten an seine Grenzen stoßen.
+  - **Neutral**: Die Integration mit REST und WebSockets ist problemlos, und Vue.js unterstützt moderne Frontend-Features wie Komponenten und Data Binding.
+
+### 6.3.2 Entscheidung: Verwendung von MVVM (Model-View-ViewModel)
+- **Kontext**: MVVM ist ein geeignetes Architekturpattern für die Trennung von Logik und Darstellung im Frontend.
+- **Entscheidung**: MVVM wird im Frontend genutzt, um eine klare Trennung zwischen der Präsentationslogik (View), der Geschäftslogik (ViewModel) und den Daten (Model) zu ermöglichen.
+- **Status**: Akzeptiert
+- **Konsequenzen**:
+  - **Positiv**: Verbessert die Wartbarkeit und Testbarkeit des Systems, da die Geschäftslogik vom View getrennt ist.
+  - **Negativ**: Könnte für kleinere Projekte oder Prototypen zu viel Overhead verursachen.
+  - **Neutral**: Der Code bleibt modular und leichter erweiterbar.
+
+### 6.3.3 Entscheidung: Verwendung von LocalStorage für State Management im Frontend
+- **Kontext**: Für den Prototypen war es notwendig, den aktuellen Benutzerstatus (z. B. Rolle, Authentifizierungs-Token) einfach und schnell zu speichern.
+- **Entscheidung**: Der Zustand der Anwendung wird im LocalStorage gespeichert und mit Pinia verwaltet.
+- **Status**: Akzeptiert (für den Prototyp)
+- **Konsequenzen**:
+  - **Positiv**: Einfache Implementierung und schnelle Entwicklung des Prototyps.
+  - **Negativ**: LocalStorage ist **nicht sicher** für die Speicherung sensibler Daten, da es im Browser zugänglich ist und keine Verschlüsselung bietet.
+  - **Neutral**: Für den Prototypen ausreichend, aber in einer Produktionsumgebung sollte ein serverseitiges Management bevorzugt werden.
+
+## 6.4 Backend-Architektur
+
+### 6.4.1 Entscheidung: Verwendung von FastAPI für das Backend
+- **Kontext**: FastAPI bietet eine hohe Performance, eine saubere API-Definition und ist gut geeignet für die Entwicklung von Web-APIs.
+- **Entscheidung**: Es wurde entschieden, FastAPI für das Backend zu verwenden.
+- **Status**: Akzeptiert
+- **Konsequenzen**:
+  - **Positiv**: FastAPI bietet eine hohe Performance und ist einfach zu verwenden. Die automatische Dokumentation (OpenAPI) spart Zeit und Aufwand.
+  - **Negativ**: FastAPI ist noch relativ neu, was bedeutet, dass es in einigen Bereichen möglicherweise weniger ausgereift ist als ältere Frameworks.
+  - **Neutral**: FastAPI ist in der Python-Community gut etabliert und hat eine starke Dokumentation und ein aktives Support-Netzwerk.
+
+### 6.4.2 Entscheidung: Verwendung von SQLAlchemy als ORM
+- **Kontext**: SQLAlchemy bietet eine leistungsfähige und flexible Möglichkeit, auf Datenbanken zuzugreifen und ermöglicht eine einfache Integration in FastAPI.
+- **Entscheidung**: SQLAlchemy wird als ORM für den Datenzugriff im Backend verwendet.
+- **Status**: Akzeptiert
+- **Konsequenzen**:
+  - **Positiv**: Ermöglicht eine saubere Trennung zwischen Datenmodell und Datenbankabfragen, fördert die Wartbarkeit und erleichtert das Testen.
+  - **Negativ**: Ein zusätzliches Abstraktionslayer kann bei komplexen Datenabfragen zu Performance-Einbußen führen.
+  - **Neutral**: SQLAlchemy ist gut dokumentiert und weit verbreitet, was die Entwicklung und Wartung vereinfacht.
+
+## 6.5 Gesamtabstimmung und Optimierungspotenziale
+
+### 6.5.1 Optimierungspotenziale
+1. **State Management im Frontend**: Langfristig sollte das State Management auf den Server verlagert werden, um die Sicherheit zu erhöhen und die Verwaltung von Benutzerrollen und Authentifizierung sicherer zu gestalten.
+2. **WebSocket-Evaluierung**: Der tatsächliche Bedarf an Echtzeitkommunikation sollte regelmäßig überprüft werden, um sicherzustellen, dass WebSockets sinnvoll eingesetzt werden und nicht unnötig Ressourcen verbrauchen.
+
+### 6.5.2 Zusammenfassung der Entscheidungen
+Die Architekturentscheidungen für EventTom resultieren in einer flexiblen, modularen und wartbaren Architektur. Die Wahl von REST API, FastAPI und Vue.js sorgt für eine moderne und zukunftssichere Basis, während einige Prototypen-Entscheidungen (z. B. LocalStorage für State Management) in der Produktionsumgebung überdacht werden sollten.
 
 # 7 Qualitätsanforderungen
 

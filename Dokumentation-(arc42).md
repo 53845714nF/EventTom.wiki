@@ -28,37 +28,21 @@ Die Architektur von EventTom zielt darauf ab, ein robustes, erweiterbares und mo
 Die Architektur von EventTom wurde so gestaltet, dass sie flexibel, modular und wartbar ist. Um diese Anforderungen zu erfüllen, basiert das System auf einer klaren Trennung zwischen Frontend und Backend sowie auf bewährten Technologien und Architekturmustern.
 
 ## 2.1 Trennung von Frontend und Backend
-Das System trennt Frontend und Backend vollständig voneinander. Diese Trennung ermöglicht, dass das grafische Benutzerinterface (GUI) unabhängig von der Backend-Logik ausgetauscht oder aktualisiert werden kann, ohne andere Teile der Anwendung zu beeinträchtigen.
+Das System trennt Frontend und Backend vollständig voneinander. Diese Trennung ermöglicht, dass das grafische Benutzerinterface (GUI) unabhängig von der Backend-Logik ausgetauscht oder aktualisiert werden kann, ohne andere Teile der Anwendung zu beeinträchtigen. Frontend, Backend und Datenbank bilden im abstrakteren Sinn eine Model-View-Controller Architektur.
 
 ## 2.2 Kommunikation zwischen Frontend und Backend
 Für die Kommunikation zwischen Frontend und Backend wird eine standardisierte **REST API** verwendet. Zusätzlich werden **WebSockets** eingesetzt, um Echtzeitaktualisierungen zu gewährleisten. Diese Technologien stellen sicher, dass Benutzer stets über Änderungen, wie beispielsweise die Verfügbarkeit von Tickets, in Echtzeit informiert werden.
 
 ## 2.3 Frontend: Vue.js
-Das Frontend wird mit **Vue.js** realisiert. Diese JavaScript-Bibliothek wurde aufgrund ihrer Einfachheit, umfangreichen Dokumentation und dem großen Ökosystem an Bibliotheken ausgewählt. Vue.js basiert auf der **Model-View-ViewModel (MVVM)**-Architektur, was eine klare Trennung zwischen:
-- **Modellen** (Datenrepräsentation über einfache POJOs),
-- **Logik** (ausgelagert in Services für Wiederverwendbarkeit und bessere Testbarkeit),
-- und der **Darstellung** (über modulare Komponenten) ermöglicht.
-
-Die Verwendung von Komponenten untergliedert das Frontend in kleinere, gut definierte Bausteine, die nach ihrer Funktion getrennt werden können. Diese Struktur fördert Wartbarkeit und Wiederverwendbarkeit.
+Das Frontend wird mit **Vue.js** realisiert. Diese JavaScript-Bibliothek wurde aufgrund ihrer Einfachheit, umfangreichen Dokumentation und dem großen Ökosystem an Bibliotheken ausgewählt. Vue.js basiert auf der **Model-View-ViewModel (MVVM)**-Architektur.
 
 ## 2.4 Backend: FastAPI
 Das Backend basiert auf **FastAPI**, einem modernen Framework, das auf der Programmiersprache Python aufbaut. FastAPI bietet eine hohe Performance durch die Verwendung des ASGI-Standards und unterstützt nativ Echtzeitkommunikation über WebSockets. Weitere Vorteile von FastAPI sind:
 - **Automatische API-Dokumentation**: OpenAPI-Spezifikationen werden direkt generiert, was die Integration erleichtert.
 - **Hohe Geschwindigkeit und Effizienz**: FastAPI gehört zu den performanteren Python-Frameworks.
-- **Modularität**: Die flexible Struktur ermöglicht die Erweiterung durch zusätzliche Services.
-
-Das Backend ist in **Services** und **Modelle** gegliedert. Mithilfe des **ORM SQLAlchemy** werden Datenbankobjekte effizient verwaltet und in Python-Objekte überführt.
 
 ## 2.5 Datenbank: PostgreSQL
 Die Daten werden in einer **PostgreSQL-Datenbank** gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. PostgreSQL ermöglicht effiziente Datenverarbeitung, einschließlich komplexer Abfragen und Transaktionen.
-
-## 2.6 Gesamtarchitektur: Model-View-Controller (MVC)
-Die gesamte Architektur folgt im abstrakteren Sinn einem erweiterten **Model-View-Controller (MVC)**-Muster:
-- **Model**: Backend-Modelle und die Datenbank.
-- **View**: Das Frontend übernimmt die Darstellung der Daten.
-- **Controller**: Das Backend steuert die Geschäftslogik und verarbeitet die Daten.
-
-Durch diese strukturierte Aufteilung bleibt die Architektur übersichtlich und flexibel. Änderungen in einem Bereich haben nur minimale Auswirkungen auf andere Bereiche, was eine einfache Wartung und Erweiterung ermöglicht.
 
 # 3 Bausteinsicht
 

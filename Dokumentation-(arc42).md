@@ -102,7 +102,7 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
 
 Eine Übersicht über die Architektur kann folgender Abbildung entnommen werden:
 
-[[/images/architecture_draft.png|Architekturentwurf]]
+[[/images/architecture_draft.png|Bild Architekturentwurf]]
 
 ## 6.1 Kommunikationsschnittstellen
 
@@ -178,7 +178,7 @@ Dieses Kapitel beschäftigt sich mit Qualitätsanforderungen, welche im ATAM era
 
 Die Anforderungen werden im Quality Attribute Utility Tree dargestellt, welcher im ATAM erarbeitet wurde:
 
-[[/images/quality_attribute_utility_tree2.png|Quality Attribute Utility Tree]]
+[[/images/quality_attribute_utility_tree.png|Bild Quality Attribute Utility Tree]]
 
 ## 7.2 Qualitätsattribute
 

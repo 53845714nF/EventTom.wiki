@@ -98,7 +98,7 @@ TODO
 
 # 6. Architekturentscheidungen
 
-In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das EventTom-System dokumentiert. Diese Entscheidungen betreffen die Kommunikationsschnittstellen, die Wahl der Technologien und Architekturmuster sowie die Strukturierung des Systems. Jede Entscheidung wird mit ihrer Motivation, den Konsequenzen und möglichen Optimierungspotenzialen erläutert.
+In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das EventTom-System dokumentiert. Diese Entscheidungen betreffen die Kommunikationsschnittstellen, die Wahl der Technologien und Architekturmuster sowie die Strukturierung des Systems. Jede Entscheidung wird mit ihrer Motivation und den daraus resultierenden Konsequenzen erläutert.
 
 ## 6.1 Kommunikationsschnittstellen
 
@@ -165,15 +165,6 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
 - **Konsequenzen**:
   - **Positiv**: Ermöglicht eine saubere Trennung zwischen Datenmodell und Datenbankabfragen, fördert die Wartbarkeit und erleichtert das Testen.
   - **Negativ**: Ein zusätzliches Abstraktionslayer kann bei komplexen Datenabfragen zu Performance-Einbußen führen.
-
-## 6.5 Gesamtabstimmung und Optimierungspotenziale
-
-### 6.5.1 Optimierungspotenziale
-1. **State Management im Frontend**: Langfristig sollte das State Management auf den Server verlagert werden, um die Sicherheit zu erhöhen und die Verwaltung von Benutzerrollen und Authentifizierung sicherer zu gestalten.
-2. **WebSocket-Evaluierung**: Der tatsächliche Bedarf an Echtzeitkommunikation sollte regelmäßig überprüft werden, um sicherzustellen, dass WebSockets sinnvoll eingesetzt werden und nicht unnötig Ressourcen verbrauchen.
-
-### 6.5.2 Zusammenfassung der Entscheidungen
-Die Architekturentscheidungen für EventTom resultieren in einer flexiblen, modularen und wartbaren Architektur. Die Wahl von REST API, FastAPI und Vue.js sorgt für eine moderne und zukunftssichere Basis, während einige Prototypen-Entscheidungen (z. B. LocalStorage für State Management) in der Produktionsumgebung überdacht werden sollten.
 
 # 7 Qualitätsanforderungen
 

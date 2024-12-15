@@ -109,16 +109,14 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
 - **Konsequenzen**:
   - **Positiv**: Lose Kopplung zwischen Frontend und Backend, was die Wartbarkeit erhöht und den Austausch von Komponenten vereinfacht.
   - **Negativ**: Für Echtzeitdaten ist REST nicht ideal, da es keine dauerhafte Verbindung aufrechterhält und keine Echtzeitaktualisierungen ermöglicht.
-  - **Neutral**: Eine klare Trennung zwischen den Systemteilen erleichtert die Skalierung und Wartung.
   
 ### 6.1.2 Entscheidung: Verwendung von WebSockets für Echtzeitkommunikation
 - **Kontext**: Das System benötigt Echtzeit-Updates, z. B. für Benachrichtigungen oder Chats, was REST allein nicht ausreichend abdeckt.
 - **Entscheidung**: Die Entscheidung fiel auf die Verwendung von WebSockets für die Echtzeitkommunikation.
 - **Status**: Akzeptiert
 - **Konsequenzen**:
-  - **Positiv**: WebSockets ermöglichen eine ständige Verbindung und schnelle Datenaktualisierungen, wodurch Echtzeit-Interaktionen ermöglicht werden.
+  - **Positiv**: WebSockets ermöglichen eine ständige Verbindung und schnelle Datenaktualisierungen, wodurch Echtzeit-Interaktionen ermöglicht werden. Sie ergänzen die REST API und stellen so eine sinnvolle Erweiterung der Architektur dar.
   - **Negativ**: Erhöhte Komplexität und zusätzlicher Overhead, da WebSocket-Verbindungen ständig offen bleiben müssen.
-  - **Neutral**: Ergänzt die REST API und sorgt für eine bessere Benutzererfahrung bei Echtzeitanforderungen.
 
 ## 6.2 Client-Server-Kommunikation
 
@@ -134,7 +132,7 @@ In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das Even
 ## 6.3 Frontend-Architektur
 
 ### 6.3.1 Entscheidung: Verwendung von Vue.js für das Frontend
-- **Kontext**: Vue.js bietet eine flexible und leichtgewichtige Lösung für die Entwicklung des Frontends und ist besonders gut geeignet für das MVVM-Pattern.
+- **Kontext**: Vue.js bietet eine flexible und leichtgewichtige Lösung für die Entwicklung des Frontends und implementiert das MVVM-Pattern. Die Verwendung von Komponenten sorgt für eine bessere Strukturierung des Projektes in einzelne Bestandteile nach ihren Aufgaben.
 - **Entscheidung**: Es wurde entschieden, Vue.js als Frontend-Technologie zu verwenden.
 - **Status**: Akzeptiert
 - **Konsequenzen**:

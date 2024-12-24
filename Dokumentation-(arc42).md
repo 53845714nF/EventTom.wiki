@@ -233,7 +233,7 @@ In diesem Kapitel werden die identifizierten Risiken und technischen Schulden f�
 - **Risks**: Die Aufteilung der Anwendung in MVC erhöht die Latenz, da eine REST API für den Austausch der Daten verwendet wird. Daher hat diese Architekturentscheidung eine Auswirkung auf Qualitätsattribute, die von der Performance des Systems abhängen wie _"Kunde sieht Anzahl verfügbarer Tickets in Echtzeit"_ und _"Kunden sehen neue Events in Echtzeit"_.
 - **Tradeoff**: Die Verwendung standardisierter Frameworks (Vue.js, FastAPI) reduziert den Anpassungsaufwand, da beide unabhängig voneinander auf die neue Plattform portiert werden können. Zudem haben sie einen positiven Einfluss auf Qualitätsattribute der _Modifizierbarkeit_ wie _"Änderung am GUI ist in 2h erledigt"_ oder _"Änderung Komponente hat keinen Einfluss auf GUI oder andere Komponente"_. Andererseits, beeinflusst der Datenaustausch über die REST API die Performance negativ, da so eine gewisse Latenz entsteht. Zu diesen Qualitätsattributen gehören zum Beispiel _"Kunde sieht Anzahl verfügbarer Tickets in Echtzeit"_ und _"Kunden sehen neue Events in Echtzeit"_ sowie _"Zugriff auf Komponente nur für berechtigte Nutzer in unter 0,5 Sekunden"_
 
-### Anwendungsfall 6: Kunden sehen neue Events in Echtzeit
+### Qualitätsattribut 6: Kunden sehen neue Events in Echtzeit
 - **Architekturentscheidungen**: Verwendung von WebSockets und Verwendung von Vue.js als Frontend Framework
 - **Sensitivity Points**: Echtzeit-Kommunikation hängt von der Performance der WebSocket-Library und
 deren Integration in das Frontend ab.

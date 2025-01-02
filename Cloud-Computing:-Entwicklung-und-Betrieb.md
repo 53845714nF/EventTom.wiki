@@ -2,7 +2,7 @@
 
 ## Anforderungen:
 - [x] CI/CD (Github Actions)
-- [] Testing
+- [ ] Testing
 - [x] Docker
 - [ ] Badge in Readme
 - [ ] Eigenes VPC mit public und private Subnet, IPv6-ready (optional)

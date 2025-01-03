@@ -4,7 +4,7 @@
 - [x] CI/CD (Github Actions)
 - [ ] Testing
 - [x] Docker
-- [ ] Badge in Readme
+- [x] Badge in Readme
 - [ ] Eigenes VPC mit public und private Subnet, IPv6-ready (optional)
 - [ ] Terraform
 - [x] Verwendung eines Build Tools für das Projekt

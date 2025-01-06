@@ -31,10 +31,10 @@ Benutzer | * | Intuitives und funktionales System zur maximalen Kundenzufriedenh
 
 1. Das System trennt Frontend und Backend vollständig voneinander. Konkret stellt das Backend Dienste über REST-Schnittstellen bereit, die vom Frontend aufgerufen werden. So kann das grafische Benutzerinterface (GUI) unabhängig von der Backend-Logik ausgetauscht oder aktualisiert werden, ohne andere Teile der Anwendung zu beeinträchtigen. 
 2. Frontend und Backend sind zusätzlich über WebSockets verbunden, um Echtzeit-Datenupdates vom Backend zum Frontend zu senden. So werden Benutzer stets über Änderungen in Echtzeit informiert, bspw. bei der Verfügbarkeit von Tickets.
-3. Das Frontend wird mit Vue.js realisiert. Diese JavaScript-Bibliothek wurde aufgrund ihrer Einfachheit, umfangreichen Dokumentation und dem großen Ökosystem an Bibliotheken ausgewählt. Vue.js basiert auf der Model-View-ViewModel-Architektur (MVVM).
+3. Das Frontend wurde mit der JavaScript-Bibliothek Vue.js realisiert. Sie wurde aufgrund ihrer Einfachheit, ihrer umfangreichen Dokumentation und dem großen Ökosystem an kompatiblen Bibliotheken ausgewählt. Vue.js basiert auf der Model-View-ViewModel-Architektur (MVVM), was die Änderbarkeit des Frontends verbessert.
 4. Die Backend-Logik wurde mit der Programmiersprache Python umgesetzt. Sie ermöglicht aufgrund ihrer leicht zu verstehenden Syntax und der starken Erweiterbarkeit eine schnelle Entwicklung.
-4. Das Backend basiert auf FastAPI, einem modernen Web-Framework für Python. FastAPI bietet eine hohe Performance durch die Verwendung des ASGI-Standards und unterstützt Echtzeitkommunikation über WebSockets. OpenAPI-Spezifikationen werden automatisch generiert, was die Änderbarkeit und Wartbarkeit des Systems verbessert.
-5. Die Daten werden in einer PostgreSQL-Datenbank gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. PostgreSQL ermöglicht effiziente Datenverarbeitung, einschließlich komplexer Abfragen und Transaktionen.
+5. Das Backend basiert auf FastAPI, einem modernen Web-Framework für Python. FastAPI bietet eine hohe Performance durch die Verwendung des ASGI-Standards und unterstützt Echtzeitkommunikation über WebSockets. OpenAPI-Spezifikationen werden automatisch generiert, was die Änderbarkeit des Systems verbessert.
+6. Die Daten werden in einer PostgreSQL-Datenbank gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. 
 
 # 3 Bausteinsicht
 

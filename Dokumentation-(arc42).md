@@ -6,7 +6,7 @@ Das Eventmanagement-System **EvenTom** soll die Planung, Verwaltung und Durchfü
 
 ## 1.1 Übersicht über die Anforderungen
 
-Bild vom UseCase Diagramm aus dem Dokument
+[[/images/UseCases.png|Bild Architekturentwurf]]
 
 F1 | erstelle Event | neues Event erstellen, das aktiven Kunden in Echtzeit angezeigt wird
 F2 | wähle Event | Event aus einer Auflistung aller verfügbaren Events mit Echtzeit-Anzeige noch verfügbarer Tickets auswählen

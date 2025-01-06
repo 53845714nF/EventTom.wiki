@@ -29,24 +29,12 @@ Benutzer | * | Intuitives und funktionales System zur maximalen Kundenzufriedenh
 
 # 2 Lösungsstrategie
 
-Die Architektur von EventTom wurde so gestaltet, dass sie flexibel, modular und wartbar ist. Um diese Anforderungen zu erfüllen, basiert das System auf einer klaren Trennung zwischen Frontend und Backend sowie auf bewährten Technologien und Architekturmustern.
-
-## 2.1 Trennung von Frontend und Backend
-Das System trennt Frontend und Backend vollständig voneinander. Diese Trennung ermöglicht, dass das grafische Benutzerinterface (GUI) unabhängig von der Backend-Logik ausgetauscht oder aktualisiert werden kann, ohne andere Teile der Anwendung zu beeinträchtigen. Frontend, Backend und Datenbank bilden im abstrakteren Sinn eine Model-View-Controller Architektur.
-
-## 2.2 Kommunikation zwischen Frontend und Backend
-Für die Kommunikation zwischen Frontend und Backend wird eine standardisierte **REST API** verwendet. Zusätzlich werden **WebSockets** eingesetzt, um Echtzeitaktualisierungen zu gewährleisten. Diese Technologien stellen sicher, dass Benutzer stets über Änderungen, wie beispielsweise die Verfügbarkeit von Tickets, in Echtzeit informiert werden.
-
-## 2.3 Frontend: Vue.js
-Das Frontend wird mit **Vue.js** realisiert. Diese JavaScript-Bibliothek wurde aufgrund ihrer Einfachheit, umfangreichen Dokumentation und dem großen Ökosystem an Bibliotheken ausgewählt. Vue.js basiert auf der **Model-View-ViewModel (MVVM)**-Architektur.
-
-## 2.4 Backend: FastAPI
-Das Backend basiert auf **FastAPI**, einem modernen Framework, das auf der Programmiersprache Python aufbaut. FastAPI bietet eine hohe Performance durch die Verwendung des ASGI-Standards und unterstützt nativ Echtzeitkommunikation über WebSockets. Weitere Vorteile von FastAPI sind:
-- **Automatische API-Dokumentation**: OpenAPI-Spezifikationen werden direkt generiert, was die Integration erleichtert.
-- **Hohe Geschwindigkeit und Effizienz**: FastAPI gehört zu den performanteren Python-Frameworks.
-
-## 2.5 Datenbank: PostgreSQL
-Die Daten werden in einer **PostgreSQL-Datenbank** gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. PostgreSQL ermöglicht effiziente Datenverarbeitung, einschließlich komplexer Abfragen und Transaktionen.
+1. Das System trennt Frontend und Backend vollständig voneinander. Konkret stellt das Backend Dienste über REST-Schnittstellen bereit, die vom Frontend aufgerufen werden. So kann das grafische Benutzerinterface (GUI) unabhängig von der Backend-Logik ausgetauscht oder aktualisiert werden, ohne andere Teile der Anwendung zu beeinträchtigen. 
+2. Frontend und Backend sind zusätzlich über WebSockets verbunden, um Echtzeit-Datenupdates vom Backend zum Frontend zu senden. So werden Benutzer stets über Änderungen in Echtzeit informiert, bspw. bei der Verfügbarkeit von Tickets.
+3. Das Frontend wird mit Vue.js realisiert. Diese JavaScript-Bibliothek wurde aufgrund ihrer Einfachheit, umfangreichen Dokumentation und dem großen Ökosystem an Bibliotheken ausgewählt. Vue.js basiert auf der Model-View-ViewModel-Architektur (MVVM).
+4. Die Backend-Logik wurde mit der Programmiersprache Python umgesetzt. Sie ermöglicht aufgrund ihrer leicht zu verstehenden Syntax und der starken Erweiterbarkeit eine schnelle Entwicklung.
+4. Das Backend basiert auf FastAPI, einem modernen Web-Framework für Python. FastAPI bietet eine hohe Performance durch die Verwendung des ASGI-Standards und unterstützt Echtzeitkommunikation über WebSockets. OpenAPI-Spezifikationen werden automatisch generiert, was die Änderbarkeit und Wartbarkeit des Systems verbessert.
+5. Die Daten werden in einer PostgreSQL-Datenbank gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. PostgreSQL ermöglicht effiziente Datenverarbeitung, einschließlich komplexer Abfragen und Transaktionen.
 
 # 3 Bausteinsicht
 

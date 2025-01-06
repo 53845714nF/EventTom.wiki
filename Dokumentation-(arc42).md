@@ -164,17 +164,14 @@ Eine Übersicht über die Architektur kann folgender Abbildung entnommen werden:
 
 # 7 Qualitätsanforderungen
 
-Dieses Kapitel beschäftigt sich mit Qualitätsanforderungen, welche im ATAM erarbeitet wurden sowie konkreten Szenarien, welche durch die Aufgabenbeschreibung vorgegeben wurden.
+## 7.1 Qualitätsanforderungen
 
-## 7.1 Anforderungen
-
-Die Anforderungen werden im Quality Attribute Utility Tree dargestellt, welcher im ATAM erarbeitet wurde:
-
+Der folgende Quality Attribute Utility Tree wurde im ATAM erarbeitet und stellt die Qualitätsszenarien aus dem Anforderungsdokument strukturiert dar. Bei jedem Szenario steht die Priorisierung des Kunden (aus dem Anforderungsdokument) und die Abschätzung des Entwicklungsaufwands durch die Entwickler.
 [[/images/quality_attribute_utility_tree.png|Bild Quality Attribute Utility Tree]]
 
-## 7.2 Qualitätsattribute
+## 7.2 Qualitätsszenarien
 
-Nachfolgend werden die Qualitätsattribute aufgelistet, welche in der Projektbeschreibung vorgegeben wurden.
+Nachfolgend werden die Szenarien näher beschrieben, entsprechend des Anforderungsdokuments.
 
 | **Qualitätsattribut** | **Stimulus** | **Kontext** | **Antwort** | **Antwortmetrik** |
 |-----------------------|--------------|--------------|-------------|------------------|

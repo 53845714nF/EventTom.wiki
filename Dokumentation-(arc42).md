@@ -1,6 +1,12 @@
 Dokumentation für EvenTom nach dem [arc42 Template](https://www.arc42.de/overview/)
 
-Die Ergebnisse des ATAM werden für die Kapitel 6-8 benötigt.
+# 1 Einführung und Ziele
+
+Das Eventmanagement-System **EvenTom** soll die Planung, Verwaltung und Durchführung von Events vereinfachen. Das System soll zentrale Funktionen wie Ticketverkauf, Kunden- und Mitarbeitermanagement sowie die Verwaltung von Veranstaltungen und deren Ausstattung bieten.
+
+## 1.1 Übersicht über die Anforderungen
+
+
 
 # 1 Einführung und Ziele
 

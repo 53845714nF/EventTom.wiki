@@ -2,32 +2,30 @@ Dokumentation für EvenTom nach dem [arc42 Template](https://www.arc42.de/overvi
 
 # 1 Einführung und Ziele
 
-Das Eventmanagement-System **EvenTom** soll die Planung, Verwaltung und Durchführung von Events vereinfachen. Das System soll zentrale Funktionen wie Ticketverkauf, Kunden- und Mitarbeitermanagement sowie die Verwaltung von Veranstaltungen und deren Ausstattung bieten.
+Das Eventmanagement-System **EvenTom** soll die Planung, Verwaltung und Durchführung von Events vereinfachen. Das System soll den Ticketverkauf inklusive Bezahlvorgang, Kunden- und Mitarbeitermanagement sowie die Verwaltung von Veranstaltungen und deren Ausstattung ermöglichen.
 
 ## 1.1 Übersicht über die Anforderungen
 
+Bild vom UseCase Diagramm aus dem Dokument
 
+F1 | erstelle Event | neues Event erstellen, das aktiven Kunden in Echtzeit angezeigt wird
+F2 | wähle Event | Event aus einer Auflistung aller verfügbaren Events mit Echtzeit-Anzeige noch verfügbarer Tickets auswählen
+F3 | kaufe Ticket | ein oder mehrere Tickets zu einem Event kaufen, woraufhin Event-Anzeigen anderer Kunden aktualisiert und zugehörige Event-Manager benachrichtigt werden
+F3.1 | löse Gutschein ein | einen Gutschein beim Kauf einlösen, um den Gesamtpreis zu reduzieren
 
-# 1 Einführung und Ziele
+Für die volle Übersicht über alle funktionalen Anforderungen an EvenTom, siehe das Anforderungsdokument.
 
-Das Eventmanagement-System **EventTom** wird entwickelt, um die Planung, Verwaltung und Durchführung von Events zu vereinfachen. Die Software soll zentrale Funktionen wie Ticketverkauf, Kunden- und Mitarbeitermanagement sowie die Verwaltung von Veranstaltungen und deren Ausstattung bieten. Ein besonderes Alleinstellungsmerkmal ist das **Benachrichtigungsmanagement**, welches den Benutzern sofort aktuelle Daten zur Verfügung stellt.
+## 1.2 Qualitätsziele
 
-## 1.1 Ziele der Architektur
-- **Mandantenfähigkeit**: EventTom soll mehrere Mandanten gleichzeitig unterstützen.
-- **Modularität und Flexibilität**: Die Architektur muss flexibel und wartbar sein. Insbesondere sollen die GUI und die Anwendungslogik unabhängig voneinander entwickelt, geändert und ausgetauscht werden können.
-- **Verwendung bewährter Architekturmuster**: Das System basiert auf einer **MV***-Architektur, um klare Trennung der Verantwortlichkeiten zu gewährleisten.
-- **Prototypische Umsetzung**: Die Machbarkeit der Anforderungen wird durch die Entwicklung eines Prototyps demonstriert, einschließlich:
-  - Implementierung einer grafischen Benutzeroberfläche (GUI).
-  - Entwicklung der Anwendungslogik mit Berücksichtigung der Zusammenarbeit zwischen GUI und Backend.
-  - Berücksichtigung der Persistierung, auch wenn diese im Prototyp nur minimal umgesetzt wird.
+Übersichtlichkeit | Kunden sollten beim Ticketkauf alle Angaben zum Kauf schnell finden können. Beim Ticketkauf mit Gutschein sollten Kunden zwischen verschiedenen Darstellungen für die Visualisierung des Preisvorteils wählen können. Beim Auflisten der Events sollten Eventmanager zwischen verschiedenen Darstellungen für die Visualisierung der Abweichung der Anzahl verkaufter Tickets vom Schwellwert wählen können.
+Echtzeit-Anzeige | Die Anzeige von kritischen Informationen (etwa verfügbare Tickets, Auflistung von Events) sollten bei Veränderungen der Datenlage in Echtzeit aktualisiert werden.
+Änderbarkeit | Komponenten des Systems sollten sich in wenigen Stunden erfolgreich ändern und testen lassen. 
 
-## 1.2 Hauptnutzen
-- **Effizientes Management von Events**: Durch sofortige Aktualisierung und Verfügbarkeit von Informationen.
-- **Verbesserte Benutzerfreundlichkeit und Anpassbarkeit**: Durch klare Modularisierung.
-- **Zukunftssicherheit**: Durch die Möglichkeit, neue GUIs und Funktionen schnell zu integrieren.
+## 1.3 Stakeholder
 
-Die Architektur von EventTom zielt darauf ab, ein robustes, erweiterbares und modernes Eventmanagement-System bereitzustellen, das den Anforderungen verschiedener Benutzergruppen (z. B. Kunden, Eventmanager) gerecht wird.
-
+Projektteam | Arne Allwardt, Abdelrahman Moustafa Abdelrahman, Sebastian Feustel, Robin Wagner | Klar strukturierte Architektur, um das System effizient implementieren zu können. 
+Prüferin | Prof. Schmidt | Übersicht über Architektur zum Abgleich der Projektergebnisse mit den Erwartungen.
+Benutzer | * | Intuitives und funktionales System zur maximalen Kundenzufriedenheit.
 
 # 2 Lösungsstrategie
 

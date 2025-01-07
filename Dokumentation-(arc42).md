@@ -98,6 +98,13 @@ Eine Übersicht über die Architektur kann folgender Abbildung entnommen werden:
 
 [[/images/architecture_draft.png|Bild Architekturentwurf]]
 
+- **Vue.js**: Ist ein bekanntes und bei vielen Entwickler belibtes Javascriptframework. Zudem hatten wir ein Entwickler der schon Erfahrung damit hatte.
+- **Vite**: optimiert die Build-Zeit, bittet ein automatischem Laden durch Hot Module Replacement (HMR) und auch einen optimierten finalen Build.
+- **axios**: eine schnelle Möglichkeit, HTTP-Anfragen zu erstellen,
+- **FastAPI**: eine moderne, schnelle und intuitive Web-Framework, bietet eine automatisierter Dokumentation, eine einfacher Integration von Datenvalidierung. Zudem hatten wir zwei Entwickler im Team mit Python Erfahrung.
+- **SQLAlchemy**: mächtiges ORM (Object-Relational Mapping) Framework die Arbeit mit Datenbanken erleichtert, indem es SQL-Abfragen abstrahiert und eine objektorientierte Schnittstelle bietet, die sowohl Flexibilität als auch Effizienz ermöglicht.
+
+
 ## 6.1 Kommunikationsschnittstellen
 
 ### 6.1.1 Entscheidung: Verwendung von REST API

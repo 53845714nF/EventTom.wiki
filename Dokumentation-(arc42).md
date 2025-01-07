@@ -38,7 +38,9 @@ Benutzer | * | Intuitives und funktionales System zur maximalen Kundenzufriedenh
 
 # 3 Bausteinsicht
 
-## 3.1 Schnittstellen
+## 3.1 Komponentendiagramm
+
+## 3.2 Schnittstellen
 
 # 4 Laufzeitsicht
 

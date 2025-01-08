@@ -41,7 +41,7 @@ Benutzer | * | Intuitives und funktionales System zur maximalen Kundenzufriedenh
 
 ## 3.1 Gesamtsystem
 
-![Bausteinsicht Gesamtsystem](images/Bausteinsicht 1.svg)
+[[/images/Bausteinsicht 1.png|Bausteinsicht Gesamtsystem]]
 
 EvenTom basiert auf einer klaren Trennung zwischen Client und Server. Clients nutzen das Frontend in Form einer Web-GUI zur Nutzung von EvenTom. Dieses sendet Anfragen an den Backend-Server, der die EvenTom-Anwendungslogik bereitstellt und dabei eine Datenbank zur Persistierung der Daten verwendet.
 
@@ -61,7 +61,7 @@ EvenTom basiert auf einer klaren Trennung zwischen Client und Server. Clients nu
 
 ## 3.2 Level 2
 
-![Bausteinsicht Ebene 2](images/Bausteinsicht 2.svg)
+[[/images/Bausteinsicht 2.png|Bausteinsicht Ebene 2]]
 
 ### Blackboxes
 
@@ -87,7 +87,7 @@ EvenTom basiert auf einer klaren Trennung zwischen Client und Server. Clients nu
 
 ### 3.3.2 API
 
-![Bausteinsicht Ebene 3](images/Bausteinsicht 3.svg)
+[[/images/Bausteinsicht 3.png|Bausteinsicht Ebene 3]]
 
 #### Komponenten
 

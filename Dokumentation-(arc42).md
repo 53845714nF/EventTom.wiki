@@ -34,7 +34,8 @@ Benutzer | * | Intuitives und funktionales System zur maximalen Kundenzufriedenh
 3. Das Frontend wurde mit der JavaScript-Bibliothek Vue.js realisiert. Sie wurde aufgrund ihrer Einfachheit, ihrer umfangreichen Dokumentation und dem großen Ökosystem an kompatiblen Bibliotheken ausgewählt. Vue.js basiert auf der Model-View-ViewModel-Architektur (MVVM), was die Änderbarkeit des Frontends verbessert.
 4. Die Backend-Logik wurde mit der Programmiersprache Python umgesetzt. Sie ermöglicht aufgrund ihrer leicht zu verstehenden Syntax und der starken Erweiterbarkeit eine schnelle Entwicklung.
 5. Das Backend basiert auf FastAPI, einem modernen Web-Framework für Python. FastAPI bietet eine hohe Performance durch die Verwendung des ASGI-Standards und unterstützt Echtzeitkommunikation über WebSockets. OpenAPI-Spezifikationen werden automatisch generiert, was die Änderbarkeit des Systems verbessert.
-6. Die Daten werden in einer PostgreSQL-Datenbank gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. 
+6. Daten werden in einer PostgreSQL-Datenbank gespeichert. Diese Technologie wurde aufgrund ihrer hohen Zuverlässigkeit, Skalierbarkeit und Unterstützung für strukturierte Daten ausgewählt. 
+7. Für objektrelationale Abbildungen (ORM) wird das Python-Framework SQLModel verwendet. Es vereinfacht Interaktionen mit SQL-Datenbanken über Python-Code und wurde von denselben Entwicklern wie FastAPI entwickelt. Daher ist SQLModel die naheliegendste Wahl für ORM-Frameworks in FastAPI-Anwendungen.
 
 # 3 Bausteinsicht
 

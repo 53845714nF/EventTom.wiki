@@ -39,9 +39,58 @@ Benutzer | * | Intuitives und funktionales System zur maximalen Kundenzufriedenh
 
 # 3 Bausteinsicht
 
-## 3.1 Komponentendiagramm
+## 3.1 Gesamtsystem
 
-## 3.2 Schnittstellen
+EvenTom basiert auf einer klaren Trennung zwischen Client und Server. Clients nutzen das Frontend in Form einer Web-GUI zur Nutzung von EvenTom. Dieses sendet Anfragen an den Backend-Server, der die EvenTom-Anwendungslogik bereitstellt und dabei eine Datenbank zur Persistierung der Daten verwendet.
+
+### Blackboxes
+
+- **Frontend:** Präsentation von EvenTom über eine Web-GUI. Nimmt Benutzereingaben entgegen, sendet passende Anfragen zum Backend und stellt die JSON-Antwort des Backends dar.
+- **Backend**: Verantwortlich für die Geschäftslogik der Anwendung. Verarbeitet Daten, führt komplexe Operationen aus und kommuniziert mit der Datenbank.
+- **Datenbank**: Speichert die Daten der Anwendung dauerhaft. Diese Komponente ist für die Speicherung und das Management der Daten zuständig.
+
+### Interfaces
+
+- **Web-GUI**: Dies ist die grafische Benutzeroberfläche der Anwendung, die über einen Webbrowser zugänglich ist. Hier interagieren die Benutzer mit der Anwendung.
+- **OAuth**: Verwendetes Authentifizierungsprotokoll. Es stellt sicher, dass nur autorisierte Benutzer Zugriff auf bestimmte Dienste haben. 
+- **REST-API**: Ein API-Dienst, der es ermöglicht, über HTTP-Protokolle Daten zwischen Frontend und Backend zu senden und zu empfangen.
+- **WebSocket**: Ermöglicht eine bidirektionale Kommunikation in Echtzeit zwischen Frontend und Backend. Wird verwendet, um Benutzern Live-Updates zu kritischen Informationen (z. B. verkaufte Tickets) weiterzuleiten.
+- **SQL**: Abfragesprache, die verwendet wird, um mit der Datenbank zu interagieren. SQL wird verwendet, um Tabellen zu erstellen und Datensätze abzurufen, einzufügen, zu aktualisieren oder zu löschen.
+
+## 3.2 Level 2
+
+### Blackboxes
+
+- **Views**: Präsentationsebene, die UI-Komponenten nutzt, um Daten anzuzeigen und Eingaben vom Nutzer entgegenzunehmen.
+- **Components**: Wiederverwendbare UI-Komponenten (z. B. Anzeigen, Formularfelder), die in den Views verwendet werden.
+- **Services**: Service-Klassen, die die Logik des Frontends kapseln, insbesondere API-Aufrufe.
+- **API**: Hauptsächliche Anwendungslogik von EvenTom. Verarbeitung und Beantwortung von REST-Anfragen. Senden von Live-Updates über WebSockets. 
+- **CRUD**: Datenbankzugriffsmethoden zum Erstellen, Lesen, Aktualisieren und Löschen von Datensätzen (Create, Read, Update, Delete). 
+- **Models**: Definiert die Datenbank-Schemas und stellt verschiedene Modellvariationen für die einzelnen Tabellen bereit.
+- **SQLModel**: Python-Framework für das ORM. Verwendet die Models zur Erstellung der Tabellen.
+
+### Interfaces
+
+- **UI-Komponenten**: Views verwenden wiederverwendbare Vue.js-Komponenten.
+- **Service-Klassen**: Frontend-Logik ist in Klassenmethoden der Service-Klassen codiert. Die Components verwenden diese.
+- **Datenbankzugriffs-Funktionen**: Funktionen aus CRUD bieten der API-Schicht verschiedenste Datenbankzugriffe an.
+- **Schemas**: Modellvariationen der Tabellen werden verwendet, um festzulegen, welche Datenobjekte API entgegennimmt und zurückliefert. In CRUD werden die Models als Referenzen für die Tabellen verwendet.
+- **DB-Session**: Von SQL-Model bereitgestellte Session für Datenbankzugriffe.
+
+## 3.3 Level 3
+
+### 3.3.1 Services
+
+### 3.3.2 API
+
+#### Komponenten
+
+- **Routes**: Mit FastAPI implementierte REST-Schnittstellen, inklusive Fachlogik. 
+- **Websockets**: Aufbau von WebSocket-Verbindungen. Tracking dieser Verbindungen, um das Senden von Updates an alle aktiven Frontends (Broadcasts) zu ermöglichen.
+
+#### Interfaces
+
+- **WebSocket-Manager**: Fachlogik verwendet eine Manager-Instanz zum Broadcast-Senden von Updates von kritischen Informationen (z. B. Ticket-Verkauf).
 
 # 4 Laufzeitsicht
 

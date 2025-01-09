@@ -100,32 +100,35 @@ EvenTom basiert auf einer klaren Trennung zwischen Client und Server. Clients nu
 
 # 4 Laufzeitsicht
 
-# 5. Querschnittliche Konzepte
+Das folgende Diagramm stellt die Interaktionen zwischen den Komponenten des Systems im Szenario "Ticket kaufen" dar. Dieses Beispiel dient als Gesamtüberblick über die wichtigsten Kommunikationen innerhalb von EvenTom. Der generelle Interaktionsablauf ist bei jedem anderen Szenario ähnlich.
 
-Da Frontend und Backend getrennt entwickelt wurden, gibt es jeweils spezifische Konzepte, die in den Bereichen berücksichtigt wurden. Es gibt jedoch auch grundlegende Prinzipien, die das gesamte System betreffen. Nachfolgend werden grundlegende Konzepte erläutert, gefolgt von Konzepten des Frontends und des Backends.
+
+
+Frontend-Blablabla. 
+
+HTTP-Anfragen an den Backend-Server werden vom FastAPI-Router entgegengenommen und interpretiert. Daraufhin wird die entsprechende API-Schnittstelle in Routes angesprochen. In diesem Fall ist das die Route "/tickets/buy", die im Python-Code mit der Funktion buy_ticket assoziiert wird. Der POST-Request-Body, den FastAPI entgegennahm, steht der Funktion als Python-Objekt zur Verfügung. Die Funktion führt die relevante Anwendungslogik aus. An vielen Stellen werden Datenbankzugriffe benötigt: Abfrage der Voucher- und Event-Objekte basierend auf den in der Anfrage angegebenen IDs, Update des aktiven Benutzers mit geringerem Guthaben, Erstellung eines neuen Tickets und Löschen des verwendeten Gutscheins. Für diese werden passende Funktionen aus CRUD aufgerufen. Sie alle besitzen eine Referenz auf eine DB-Session, die für DB-Zugriffe verwendet wird. Diese wird von SQLModel bereitgestellt und stellt eine Schnittstelle von Python-Code zu SQL-Abfragen dar. Nach den CRUD-Aktionen verwendet die Funktion "buy_ticket" die globale ConnectionManager-Instanz, um allen aktiven Frontends über ihre jeweilige WebSocket-Verbindung den Ticketkauf mitzuteilen (nicht im Diagramm). Schließlich wird ein TicketPurchaseResponse-Objekt von der Funktion zurückgegeben. Dieses wird von FastAPI in ein JSON-Objekt konvertiert und im Body einer HTTP-Antwort an das Frontend gesendet.
+
+# 5. Querschnittliche Konzepte
 
 ## 5.1 Generelle Konzepte
 
 - **DRY (Don’t Repeat Yourself)**: Code-Duplizierungen werden vermieden, um die Wartbarkeit zu erhöhen und Fehlerquellen zu minimieren.
 - **KISS (Keep It Simple, Stupid)**: Das System wird so einfach wie möglich gehalten, um unnötige Komplexität zu vermeiden und die Verständlichkeit zu fördern.
-- **Dokumentation**: Jede wichtige Funktion und jedes Modul wird durch **README-Dateien** dokumentiert, um die Wartbarkeit des Systems zu verbessern. Diese Dokumentationen sollen sicherstellen, dass zukünftige Entwickler schnell in das System einsteigen können.
-- **Kommentierung des Codes**: Funktionen und wichtige Logik werden ausführlich kommentiert, um sicherzustellen, dass neue Entwickler schnell die Struktur und Funktionsweise des Codes verstehen können und der Code insgesamt leichter lesbar bleibt.
+- **Dokumentation**: Wichtige Entwicklungsprozesse (z. B. auszuführende Skripts) werden in README-Dateien dokumentiert, damit zukünftige Entwickler schnell in das System einsteigen können.
 
 ## 5.2 Frontend
 
-Das Frontend von EventTom wurde mit Vue.js entwickelt, wobei verschiedene Konzepte berücksichtigt wurden, um den Code modular, wartbar und testbar zu halten.
-
 ### 5.2.1 Dateibenennung
-- Dateien für **Unterseiten** enden immer auf **...View** (z. B. `EventPageView.vue`), um klar zu kennzeichnen, dass es sich um eine vollständige Seite handelt.
-- **Komponenten** erhalten einen Suffix, der beschreibt, was sie tun, z. B. **...Form**, **...Card** (z. B. `TicketForm.vue` oder `EventCard.vue`).
-- Unterseiten und Komponenten sind in getrennten Ordnern organisiert. Die Dateinamen beginnen mit Abkürzungen, die die Rolle des Benutzers kennzeichnen, für die die Seite oder Komponente sichtbar ist, z. B. **A** für Admin, **C** für Customer, **EM** für EventManager und **EC** für EventCreator (z. B. `AUserList` für das Dashboard eines Kunden).
+- Dateien für Unterseiten enden immer auf ...View (z. B. `EventPageView.vue`), um klar zu kennzeichnen, dass es sich um eine vollständige Seite handelt.
+- Komponenten erhalten einen Suffix, der beschreibt, was sie tun, z. B. ...Form, ...Card (z. B. `TicketForm.vue` oder `EventCard.vue`).
+- Unterseiten und Komponenten sind in getrennten Ordnern organisiert. Die Dateinamen beginnen mit Abkürzungen, die die Rolle des Benutzers kennzeichnen, für die die Seite oder Komponente sichtbar ist, z. B. A für Admin, C für Customer, EM für EventManager und EC für EventCreator (z. B. `AUserList` für das Dashboard eines Kunden).
 - Komponenten für eine Seite befinden sich immer in einem Ordner, der nach der Seite benannt ist, was die Struktur übersichtlich hält.
 
 ### 5.2.2 Testbarkeit und Modularität
 - Komponenten sind so konzipiert, dass sie jeweils nur eine Funktion erfüllen (Single Responsibility Principle). Jede Komponente ist dafür verantwortlich, eine einzelne Ansicht oder Funktion zu verwalten, ohne unnötige Logik zu enthalten.
-- **Standardkomponenten** wie Buttons, Input-Felder oder Header und Footer wurden im Voraus definiert, um die Wiederverwendbarkeit zu fördern.
-- **Logik** wird aus den Komponenten in **Services** ausgelagert. Dadurch wird der Code modularer, besser testbar und einfacher wartbar. Die Komponenten sind verantwortlich dafür, Objekte zu aktualisieren und darzustellen, wissen aber nicht, wie die Daten in den Services verarbeitet werden.
-- **Tests** befinden sich in einem eigenen Ordner, der die Struktur des Projekts widerspiegelt. Für Tests wird das Framework **Vitest** verwendet.
+- Standardkomponenten wie Buttons, Input-Felder oder Header und Footer wurden im Voraus definiert, um die Wiederverwendbarkeit zu fördern.
+- Logik wird aus den Komponenten in Services ausgelagert. Dadurch wird der Code modularer, besser testbar und einfacher wartbar. Die Komponenten sind verantwortlich dafür, Objekte zu aktualisieren und darzustellen, wissen aber nicht, wie die Daten in den Services verarbeitet werden.
+- Tests befinden sich in einem eigenen Ordner, der die Struktur des Projekts widerspiegelt. Für Tests wird das Framework Vitest verwendet.
 
 ### 5.2.3 Dateistruktur
 - Jede Datei einer Komponente enthält immer zuerst den `<script setup>`, dann den `<template>` und schließlich den `<style scoped>`-Tag. Diese Struktur sorgt für eine einheitliche Organisation und Lesbarkeit.
@@ -143,6 +146,8 @@ Das Frontend von EventTom wurde mit Vue.js entwickelt, wobei verschiedene Konzep
 - Den verschiedenen Benutzerrollen (Admin, Customer, EventCreator, EventManager) wird jeweils eine **eindeutige Farbgestaltung** zugewiesen. Diese visuelle Unterscheidung hilft den Benutzern, ihre aktuelle Rolle schnell zu erkennen und sich in der Anwendung besser zurechtzufinden.
 
 ## 5.3 Backend
+
+### 
 
 TODO
 

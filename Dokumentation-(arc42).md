@@ -115,6 +115,7 @@ HTTP-Anfragen an den Backend-Server werden vom FastAPI-Router entgegengenommen u
 - **DRY (Don’t Repeat Yourself)**: Code-Duplizierungen werden vermieden, um die Wartbarkeit zu erhöhen und Fehlerquellen zu minimieren.
 - **KISS (Keep It Simple, Stupid)**: Das System wird so einfach wie möglich gehalten, um unnötige Komplexität zu vermeiden und die Verständlichkeit zu fördern.
 - **Dokumentation**: Wichtige Entwicklungsprozesse (z. B. auszuführende Skripts) werden in README-Dateien dokumentiert, damit zukünftige Entwickler schnell in das System einsteigen können.
+- Zur kollaborativen Softwareentwicklung wird GitHub verwendet. 
 
 ## 5.2 Frontend
 
@@ -157,14 +158,15 @@ HTTP-Anfragen an den Backend-Server werden vom FastAPI-Router entgegengenommen u
 - Das Backend besteht grundlegend aus zwei Schichten: Businesslogik (in Routes) und Datenbankzugriff (in CRUD). Die Businesslogik-Schicht verwendet keinerlei Frameworks für Datenbankzugriffe, während die Datenbankzugriffs-Schicht konkrete DB-Zugriffe in Form von möglichst kleinen Funktionen anbietet.
 - Das Dependency Injection-System von FastAPI wird verwendet, um Abhängigkeiten wie Datenbanksitzungen und Authentifizierung zu verwalten.
 
-### 5.3.3 Entwicklungskonzepte
+### 5.3.3 Entwicklung
 - Im Python-Backend werden ruff und mypy für Code-Linting und -Formatierung verwendet, um die Code-Qualität sicherzustellen.
 - Unit-Tests werden mit pytest geschrieben und die Testabdeckung wird mit coverage gemessen.
 - Datenbankmigrationen werden mit Alembic verwaltet. Migrationen werden erstellt und angewendet, um das Datenbankschema mit den Anwendungsmodellen synchron zu halten.
-- GitHub Actions werden für Continuous Integration verwendet. Dabei 
+- GitHub Actions werden verwendet, um bei jedem Commit automatisch Linting und Testing auszuführen.
 
-### 5.3.4
-- 
+### 5.3.4 Betrieb
+- Das Backend wird mit Docker containerisiert.
+- Konfigurationseinstellungen werden mit Umgebungsvariablen in einer .env-Datei verwaltet. 
 
 # 6. Architekturentscheidungen
 

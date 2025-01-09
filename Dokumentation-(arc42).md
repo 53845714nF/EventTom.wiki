@@ -147,9 +147,24 @@ HTTP-Anfragen an den Backend-Server werden vom FastAPI-Router entgegengenommen u
 
 ## 5.3 Backend
 
-### 
+### 5.3.1 Sicherheit
+- Das Backend verwendet JWT (JSON Web Tokens) zur Authentifizierung. Benutzer müssen sich anmelden, um ein Token zu erhalten, das sie in den Header nachfolgender Anfragen einfügen müssen.
+  - Die Autorisierung ist rollenbasiert, mit Rollen wie Admin, Kunde, Event-Manager und Event-Ersteller. Jede Rolle hat spezifische Berechtigungen und Zugriffsrechte.
+- SQLModel wird zur Datenvalidierung verwendet. Es stellt sicher, dass die vom Frontend empfangenen Daten gültig sind und dem erwarteten Schema entsprechen.
+- Sensible Informationen wie Passwörter werden vor der Speicherung in der Datenbank mit bcrypt gehasht.
 
-TODO
+### 5.3.2 Architektur- und Designmuster
+- Das Backend besteht grundlegend aus zwei Schichten: Businesslogik (in Routes) und Datenbankzugriff (in CRUD). Die Businesslogik-Schicht verwendet keinerlei Frameworks für Datenbankzugriffe, während die Datenbankzugriffs-Schicht konkrete DB-Zugriffe in Form von möglichst kleinen Funktionen anbietet.
+- Das Dependency Injection-System von FastAPI wird verwendet, um Abhängigkeiten wie Datenbanksitzungen und Authentifizierung zu verwalten.
+
+### 5.3.3 Entwicklungskonzepte
+- Im Python-Backend werden ruff und mypy für Code-Linting und -Formatierung verwendet, um die Code-Qualität sicherzustellen.
+- Unit-Tests werden mit pytest geschrieben und die Testabdeckung wird mit coverage gemessen.
+- Datenbankmigrationen werden mit Alembic verwaltet. Migrationen werden erstellt und angewendet, um das Datenbankschema mit den Anwendungsmodellen synchron zu halten.
+- GitHub Actions werden für Continuous Integration verwendet. Dabei 
+
+### 5.3.4
+- 
 
 # 6. Architekturentscheidungen
 

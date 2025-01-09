@@ -96,7 +96,7 @@ EvenTom basiert auf einer klaren Trennung zwischen Client und Server. Clients nu
 
 #### Interfaces
 
-- **WebSocket-Manager**: Fachlogik verwendet eine Manager-Instanz zum Broadcast-Senden von Updates von kritischen Informationen (z. B. Ticket-Verkauf).
+- **WebSocket-Manager**: Fachlogik verwendet eine globale Manager-Instanz zum Broadcast-Senden von Updates von kritischen Informationen (z. B. Ticket-Verkauf).
 
 # 4 Laufzeitsicht
 

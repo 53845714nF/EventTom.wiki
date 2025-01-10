@@ -170,18 +170,7 @@ HTTP-Anfragen an den Backend-Server werden vom FastAPI-Router entgegengenommen u
 
 # 6. Architekturentscheidungen
 
-In diesem Kapitel werden die wichtigsten Architekturentscheidungen für das EventTom-System dokumentiert. Diese Entscheidungen betreffen die Kommunikationsschnittstellen, die Wahl der Technologien und Architekturmuster sowie die Strukturierung des Systems. Jede Entscheidung wird mit ihrer Motivation und den daraus resultierenden Konsequenzen erläutert.
-
-Eine Übersicht über die Architektur kann folgender Abbildung entnommen werden:
-
 [[/images/architecture_draft.png|Bild Architekturentwurf]]
-
-- **Vue.js**: Ist ein bekanntes und bei vielen Entwickler belibtes Javascriptframework. Zudem hatten wir ein Entwickler der schon Erfahrung damit hatte.
-- **Vite**: optimiert die Build-Zeit, bittet ein automatischem Laden durch Hot Module Replacement (HMR) und auch einen optimierten finalen Build.
-- **axios**: eine schnelle Möglichkeit, HTTP-Anfragen zu erstellen,
-- **FastAPI**: eine moderne, schnelle und intuitive Web-Framework, bietet eine automatisierter Dokumentation, eine einfacher Integration von Datenvalidierung. Zudem hatten wir zwei Entwickler im Team mit Python Erfahrung.
-- **SQLAlchemy**: mächtiges ORM (Object-Relational Mapping) Framework die Arbeit mit Datenbanken erleichtert, indem es SQL-Abfragen abstrahiert und eine objektorientierte Schnittstelle bietet, die sowohl Flexibilität als auch Effizienz ermöglicht.
-
 
 ## 6.1 Kommunikationsschnittstellen
 
@@ -210,7 +199,6 @@ Eine Übersicht über die Architektur kann folgender Abbildung entnommen werden:
 - **Konsequenzen**:
   - **Positiv**: Unabhängige Teams können an Frontend und Backend arbeiten, was die Entwicklung beschleunigt und die Wartung erleichtert.
   - **Negativ**: Mögliche Latenzen oder Synchronisierungsprobleme zwischen den beiden Systemteilen.
-  - **Neutral**: Ermöglicht die Verwendung unterschiedlicher Technologien (z. B. Vue.js für das Frontend, FastAPI für das Backend).
 
 ## 6.3 Frontend-Architektur
 
@@ -233,21 +221,28 @@ Eine Übersicht über die Architektur kann folgender Abbildung entnommen werden:
 ## 6.4 Backend-Architektur
 
 ### 6.4.1 Entscheidung: Verwendung von FastAPI für das Backend
-- **Kontext**: FastAPI bietet eine hohe Performance, eine saubere API-Definition und ist gut geeignet für die Entwicklung von Web-APIs.
+- **Kontext**: Ein Framework wird für die performante Verarbeitung von REST-Anfragen benötigt.
 - **Entscheidung**: Es wurde entschieden, FastAPI für das Backend zu verwenden.
 - **Status**: Akzeptiert
 - **Konsequenzen**:
   - **Positiv**: FastAPI bietet eine hohe Performance und ist einfach zu verwenden. Die automatische Dokumentation (OpenAPI) spart Zeit und Aufwand. Zusätzlich können WebSockets einfach verwendet werden.
   - **Negativ**: FastAPI ist noch relativ neu, was bedeutet, dass es in einigen Bereichen möglicherweise weniger ausgereift ist als ältere Frameworks.
-  - **Neutral**: FastAPI ist in der Python-Community gut etabliert und hat eine starke Dokumentation und ein aktives Support-Netzwerk.
 
-### 6.4.2 Entscheidung: Verwendung von SQLAlchemy als ORM
-- **Kontext**: SQLAlchemy bietet eine leistungsfähige und flexible Möglichkeit, auf Datenbanken zuzugreifen und ermöglicht eine einfache Integration in FastAPI.
+### 6.4.2 Entscheidung: Verwendung von SQLModel als ORM
+- **Kontext**: Ein ORM-Framework wird als Brücke zwischen objektorientierter Anwendungslogik und relationaler Datenbank benötigt.
 - **Entscheidung**: SQLAlchemy wird als ORM für den Datenzugriff im Backend verwendet.
 - **Status**: Akzeptiert
 - **Konsequenzen**:
   - **Positiv**: Ermöglicht eine saubere Trennung zwischen Datenmodell und Datenbankabfragen, fördert die Wartbarkeit und erleichtert das Testen.
-  - **Negativ**: Ein zusätzliches Abstraktionslayer kann bei komplexen Datenabfragen zu Performance-Einbußen führen.
+  - **Negativ**: Eine zusätzliche Abstraktionsschicht verringert die Performance von Datenzugriffen.
+
+### 6.4.3 Entscheidung: Verwendung von PostgreSQL als Datenbankmanagementsystem
+
+- Kontext: Eine relationale Datenbank wird benötigt, um strukturierte Daten sicher und effizient zu speichern. 
+- Entscheidung: PostgreSQL wird als primäres Datenbankmanagementsystem verwendet.
+- Status: Akzeptiert
+- Konsequenzen:
+  - Positiv: PostgreSQL ist zuverlässig, bietet hohe Performance und unterstützt komplexe Abfragen und Datenstrukturen. Die Community und Dokumentation sind stark, was die Entwicklung und Wartung erleichtert.
 
 # 7 Qualitätsanforderungen
 
@@ -276,7 +271,7 @@ Nachfolgend werden die Szenarien näher beschrieben, entsprechend des Anforderun
 
 # 8 Risiken und technische Schulden 
 
-In diesem Kapitel werden die identifizierten Risiken und technischen Schulden für die EventTom-Architektur anhand ausgewählter Anforderungen des im ATAM erarbeiteten _Quality Attiribute Responsibility Tree_ zusammengefasst. Ziel ist es, mögliche Herausforderungen frühzeitig zu erkennen, Maßnahmen zur Risikominderung zu definieren und langfristige Optimierungen vorzuschlagen. 
+In diesem Kapitel werden die identifizierten Risiken und technischen Schulden für die EventTom-Architektur anhand ausgewählter Anforderungen des im ATAM erarbeiteten _Quality Attribute Responsibility Tree_ zusammengefasst. Ziel ist es, mögliche Herausforderungen frühzeitig zu erkennen, Maßnahmen zur Risikominderung zu definieren und langfristige Optimierungen vorzuschlagen. 
 
 ## 8.1 Sensitivity Points, Risks und Tradeoffs
 
@@ -339,3 +334,14 @@ auftreten. Daher kann das Qualitätsattribut _"Zugriff auf Komponente nur für b
 1. **Dokumentation verbessern**: Sicherstellen, dass alle Komponenten und Schnittstellen gut dokumentiert sind, um die Modularität zu gewährleisten.
 2. **Testing erweitern**: Automatisierte Tests für State Management, WebSocket-Kommunikation und REST API-Integration einführen.
 3. **Sicherheitslücken schließen**: Übergang von Frontend-basierter Rechteverwaltung zu serverseitiger Validierung.
+
+
+# 8. Risiken und technische Schulden
+
+## 8.1 Modifizierbarkeit und Portabilität
+
+- Verwendung von Vue.js als Frontend-Framework: Dies kann möglicherweise die Portabilität beeinflussen, da Vue.js für Desktop und mobile Webapps ausgelegt ist.
+
+## 8.2 Sicherheit
+ 
+- Speicherung des Frontend-Zustands im LocalStorage: Dies birgt verschiedene Sicherheitsrisiken. Daten im LocalStorage bleiben unverschlüsselt bestehen, auch wenn der Benutzer die Sitzung beendet oder den Browser schließt. Wird EvenTom also bspw. an einem öffentlichen Rechner verwendet, könnte so der nächste Nutzer möglicherweise Daten des vorherigen Nutzers auslesen.
